@@ -76,6 +76,8 @@ const userSchema = new mongoose.Schema(
   }
 );
 
+userSchema.index({ 'skillsOffered.skill': 1 });
+
 // Ensure passwordHash is never returned in JSON conversions
 userSchema.set('toJSON', {
   transform: (doc, ret) => {

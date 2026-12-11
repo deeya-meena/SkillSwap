@@ -9,6 +9,18 @@ A MERN platform where users trade skills instead of paying: teach one skill, lea
 > - Ask before adding any new dependency.
 > - Never put secrets in code. Use `.env` and provide `.env.example`.
 
+## Status
+1. Project setup, Mongoose connection, User model, register/login, auth middleware — **Done**
+2. Email verification — **Done**
+3. Profile edit and skills (offered/wanted), user search — **Done**
+4. Matching endpoint and Matches page — **Not started**
+5. Slots (teacher creates availability) — **Not started**
+6. Session requests with atomic booking, accept/decline/cancel flow — **Not started**
+7. Socket.io chat between users with an accepted session — **Not started**
+8. Reviews and rating average update — **Not started**
+9. Admin view, validation, rate limiting, error handling — **Not started**
+10. Seed script (about 20 demo users), deploy, README with screenshots — **Not started**
+
 ## Stack
 - Frontend: React (Vite), Tailwind CSS, React Router, Axios
 - Backend: Node.js, Express, Mongoose
@@ -81,6 +93,8 @@ Review {
 
 | Method | Route | Description |
 |---|---|---|
+| GET | / | API status (`{ "message": "SkillSwap API running" }`) |
+| GET | /api/health | Health check (`{ "status": "ok" }`) |
 | POST | /api/auth/register | Create user, send verification email |
 | POST | /api/auth/login | Return JWT |
 | GET | /api/auth/verify-email?token= | Mark email verified |
@@ -88,7 +102,7 @@ Review {
 | GET | /api/users/me | Current user |
 | PUT | /api/users/me | Update profile and skills |
 | GET | /api/users/:id | Public profile |
-| GET | /api/users?skill= | Search users by skill offered |
+| GET | /api/users?skill= | Search verified users (`emailVerified: true`) by skill offered |
 | GET | /api/matches | Ranked match suggestions for current user |
 | POST | /api/slots | Teacher creates a slot |
 | GET | /api/slots?teacher= | List open slots for a teacher |

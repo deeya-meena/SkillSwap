@@ -63,6 +63,14 @@ describe('Step 1 Verification Tests', () => {
     });
     assert.strictEqual(invalidRegEmail.success, false);
 
+    // Invalid registration: name exceeding 100 characters
+    const invalidRegLongName = registerSchema.safeParse({
+      name: 'a'.repeat(101),
+      email: 'bob@example.com',
+      password: 'password123',
+    });
+    assert.strictEqual(invalidRegLongName.success, false);
+
     // Valid login
     const validLogin = loginSchema.safeParse({
       email: 'bob@example.com',

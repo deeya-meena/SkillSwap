@@ -21,9 +21,13 @@ app.use(
 );
 app.use(express.json());
 
-// Health Check
+// Root & Health Check
+app.get('/', (req, res) => {
+  res.json({ message: 'SkillSwap API running' });
+});
+
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', uptime: process.uptime() });
+  res.json({ status: 'ok' });
 });
 
 // API Routes
